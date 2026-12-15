@@ -8,7 +8,7 @@ importers:
 
   .:
     dependencies:
-      '@tron-unlock/hook':
+      '@better-tronclass/hook':
         specifier: workspace:*
         version: link:packages/hook
       preact:

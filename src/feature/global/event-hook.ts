@@ -10,13 +10,13 @@ import { setupDisableDevToolDetector } from './_devtool';
 import { createHumanLikePointerBehavior } from './level-detector';
 
 import type { GlobalGroupI18nType } from '.';
-import type { HookController, MergedHookController } from '@tron-unlock/hook';
+import type { HookController, MergedHookController } from '@better-tronclass/hook';
 import {
   createEventHookGroup,
   createKeyboardShortcutHook,
   mergeHookControllers,
   skipHookFunc,
-} from '@tron-unlock/hook';
+} from '@better-tronclass/hook';
 
 const isInsideMkComponent = (event: Event): boolean =>
   event

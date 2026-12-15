@@ -12,7 +12,7 @@ import type {
 } from './types';
 import { createEventBus } from '../event-bus';
 
-import { bound, hookManager, skipHookFunc } from '@tron-unlock/hook';
+import { bound, hookManager, skipHookFunc } from '@better-tronclass/hook';
 
 export interface FeatureChangeEvent {
   id: FeatureId;

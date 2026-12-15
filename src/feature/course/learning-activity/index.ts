@@ -5,7 +5,7 @@ import type {
 } from '@/core';
 
 import type { CourseGroupI18nType } from '..';
-import { httpRequestHookManager } from '@tron-unlock/hook';
+import { httpRequestHookManager } from '@better-tronclass/hook';
 
 type AutoVideoMode = 'auto' | 'custom';
 

@@ -1,7 +1,7 @@
 import { MK_HIDDEN_SCROLL_CLASS } from '@/constants';
 import { body, doc, mount, win } from '@/utils/dom/element';
 
-import { skipHookFunc } from '@tron-unlock/hook';
+import { skipHookFunc } from '@better-tronclass/hook';
 import { createRef } from 'preact';
 
 type RwdDrawerOptions = {

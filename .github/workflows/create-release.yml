@@ -57,7 +57,7 @@ jobs:
       - name: Collect release artifacts
         run: |
           mkdir -p release
-          cp dist-userscript/main.user.js "release/TronUnlock-${{ steps.version.outputs.version }}.user.js"
+          cp dist-userscript/main.user.js "release/BetterTronClass-${{ steps.version.outputs.version }}.user.js"
 
       - name: Generate release notes
         id: release_notes

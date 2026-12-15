@@ -1,6 +1,6 @@
-# TronUnlock - TronClass 前端研究與功能優化腳本
+# BetterTronClass - TronClass 前端研究與功能優化腳本
 
-<img src="./public/logo.png" alt="TronUnlock Logo" width="200" />
+<img src="./public/logo.png" alt="BetterTronClass Logo" width="200" />
 
 > 使用 TypeScript + Vite 開發的前端用戶腳本，主要用於學術研究與前端行為分析。  
 > ⚠ 本專案僅供學術研究與學習用途，**禁止用於任何未授權或非法行為**。
@@ -29,8 +29,8 @@
 1. 下載或 clone 本專案：
 
 ```bash
-git clone https://github.com/MKMonkeyCat/tron-unlock.git
-cd tron-unlock
+git clone https://github.com/qmkc/better-tronclass.git
+cd better-tronclass
 ```
 
 2. 安裝依賴套件：

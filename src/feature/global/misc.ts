@@ -7,7 +7,7 @@ import type {
 import { doc, injectStyle, win } from '@/utils';
 
 import type { GlobalGroupI18nType } from '.';
-import { skipHookFunc } from '@tron-unlock/hook';
+import { skipHookFunc } from '@better-tronclass/hook';
 
 export const createGlobalMiscPlugins = <
   TI18n extends CategoryTranslationRegistry = CategoryTranslationRegistry,

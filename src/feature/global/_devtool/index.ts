@@ -9,7 +9,7 @@ import {
   initializeEventHooks,
   type MergedHookController,
   mergeHookControllers,
-} from '@tron-unlock/hook';
+} from '@better-tronclass/hook';
 
 export interface DisableDevToolDetectorCustomOptions {
   clearConsoleOnDetect?: boolean;

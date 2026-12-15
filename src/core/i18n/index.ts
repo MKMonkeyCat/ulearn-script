@@ -1,7 +1,7 @@
 import { format } from '@/utils/format';
 import { isDict } from '@/utils/type';
 
-import { skipHookFunc } from '@tron-unlock/hook';
+import { skipHookFunc } from '@better-tronclass/hook';
 
 /** Recursively merges `source` into `target`, giving `source` priority on conflicts. */
 export const deepMerge = (target: unknown, source: unknown): unknown => {
