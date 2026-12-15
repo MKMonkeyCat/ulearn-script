@@ -1,13 +1,11 @@
-import { setHiddenProperty } from '@/utils';
-import { win } from '@/utils/dom';
-
 import {
   httpRequestHookManager,
   type HTTPRequestInfo,
   normalizeHttpMethod,
   resolveRequestUrl,
 } from './http-shared';
-import { bound, hookManager } from '../function-hook';
+import { win } from '../env';
+import { bound, hookManager, setHiddenProperty } from '../function-hook';
 
 export const REQUEST_CONTEXT_SYMBOL = Symbol('XHR_REQUEST_CONTEXT');
 

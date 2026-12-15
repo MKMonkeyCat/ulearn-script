@@ -1,5 +1,5 @@
-import { isFunction, type MaybePromise } from '@/utils';
-import { win } from '@/utils/dom';
+import { win } from '../env';
+import { isFunction, type MaybePromise } from '../guards';
 
 //#region Types
 export class HTTPRequestHookManager {

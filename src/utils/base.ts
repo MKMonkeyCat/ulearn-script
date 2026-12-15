@@ -1,7 +1,5 @@
 //#region Environment Detection
 
-import { bound } from '@/hook/function-hook';
-
 import { isFunction } from './type';
 
 export const Environment = {
@@ -55,22 +53,6 @@ export const isScriptManager = (): boolean => {
       Environment.Violentmonkey,
     ] as Environment[]
   ).includes(ENV);
-};
-
-//#region Hidden Property Utility
-
-type SetHiddenPropertyFn = <T extends object, K extends PropertyKey, V>(
-  obj: T,
-  prop: K,
-  value: V,
-) => asserts obj is T & Record<K, V>;
-export const setHiddenProperty: SetHiddenPropertyFn = (obj, prop, value) => {
-  bound.Object.defineProperty(obj, prop, {
-    value,
-    writable: true,
-    configurable: false,
-    enumerable: false,
-  });
 };
 
 // export type SupportedPlatform = 'mac' | 'windows';

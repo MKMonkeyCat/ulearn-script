@@ -1,5 +1,4 @@
-import { skipHookFunc } from '@/hook';
-import { bound, hookManager } from '@/hook/function-hook';
+import { bound, hookManager, skipHookFunc } from '@/hook';
 import { win } from '@/utils/dom/element';
 
 import type { FeatureRegistry } from './index';

@@ -1,4 +1,4 @@
-import { setHiddenProperty } from '@/utils/base';
+import { setHiddenProperty } from './function-hook';
 
 const SKIP_HOOK_SYMBOL = Symbol('feature-plugin.skip-hook');
 

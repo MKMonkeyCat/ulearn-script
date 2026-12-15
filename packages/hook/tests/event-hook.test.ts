@@ -2,7 +2,7 @@ import {
   initializeEventHooks,
   registerEventHook,
   uninstallEventHooks,
-} from '../../src/hook/event-hook';
+} from '../src/event-hook';
 
 import { afterEach, describe, expect, test, vi } from 'vitest';
 

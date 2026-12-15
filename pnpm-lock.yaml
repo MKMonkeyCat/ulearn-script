@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@tron-unlock/hook':
+        specifier: workspace:*
+        version: link:packages/hook
       preact:
         specifier: ^11.3.0
         version: 11.3.0
@@ -81,6 +84,8 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4))
+
+  packages/hook: {}
 
 packages:
 

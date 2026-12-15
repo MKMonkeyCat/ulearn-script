@@ -13,7 +13,11 @@ export default [
       parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
-        project: ['./tsconfig.json', './tsconfig.test.json'],
+        project: [
+          './tsconfig.json',
+          './tsconfig.test.json',
+          './packages/hook/tsconfig.json',
+        ],
         ecmaFeatures: {
           jsx: true,
         },

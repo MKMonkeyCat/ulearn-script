@@ -1,5 +1,5 @@
-import type { WinType } from '@/utils/dom/element';
-import { win } from '@/utils/dom/element';
+import type { WinType } from './env';
+import { win } from './env';
 
 const targets = [
   'Object',
@@ -39,6 +39,20 @@ for (const target of targets) {
     bound[target] = objBound;
   } else (bound as Record<TargetName, unknown>)[target] = source;
 }
+
+type SetHiddenPropertyFn = <T extends object, K extends PropertyKey, V>(
+  obj: T,
+  prop: K,
+  value: V,
+) => asserts obj is T & Record<K, V>;
+export const setHiddenProperty: SetHiddenPropertyFn = (obj, prop, value) => {
+  bound.Object.defineProperty(obj, prop, {
+    value,
+    writable: true,
+    configurable: false,
+    enumerable: false,
+  });
+};
 
 type AnyFn = (...args: any[]) => unknown;
 

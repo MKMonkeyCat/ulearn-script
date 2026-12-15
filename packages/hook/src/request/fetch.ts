@@ -1,11 +1,10 @@
-import { win } from '@/utils/dom';
-
 import {
   httpRequestHookManager,
   type HTTPRequestInfo,
   normalizeHttpMethod,
   resolveRequestUrl,
 } from './http-shared';
+import { win } from '../env';
 import { bound, hookManager } from '../function-hook';
 
 const buildHeadersObject = (headers: Headers): Record<string, string> => {

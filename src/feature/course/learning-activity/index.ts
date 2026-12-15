@@ -3,7 +3,7 @@ import type {
   FeatureGroupTranslation,
   GroupBuilder,
 } from '@/core';
-import { httpRequestHookManager } from '@/hook/request/http-shared';
+import { httpRequestHookManager } from '@/hook';
 
 import type { CourseGroupI18nType } from '..';
 

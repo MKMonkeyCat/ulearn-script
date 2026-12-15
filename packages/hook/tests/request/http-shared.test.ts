@@ -1,7 +1,7 @@
 import {
   HTTPRequestHookManager,
   type HTTPRequestInfo,
-} from '../../../src/hook/request/http-shared';
+} from '../../src/request/http-shared';
 
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 

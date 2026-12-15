@@ -1,10 +1,15 @@
 import { win } from '@/utils/dom/element';
 import { isFunction, isObject } from '@/utils/type';
 
-import type { MergedHookController } from './base';
-import { mergeHookControllers } from './base';
-import { createKeyboardShortcutHook, initializeEventHooks } from './event-hook';
-import { bound, type HookController, hookManager } from './function-hook';
+import {
+  bound,
+  createKeyboardShortcutHook,
+  type HookController,
+  hookManager,
+  initializeEventHooks,
+  type MergedHookController,
+  mergeHookControllers,
+} from '@tron-unlock/hook';
 
 export interface DisableDevToolDetectorCustomOptions {
   clearConsoleOnDetect?: boolean;

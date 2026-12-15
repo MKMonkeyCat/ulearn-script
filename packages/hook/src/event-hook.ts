@@ -1,6 +1,5 @@
-import { isFunction, isObject } from '@/utils/type';
-
 import { type HookController, hookManager } from './function-hook';
+import { isFunction, isObject } from './guards';
 import { isHookSkipped } from './skip';
 import type {
   EventHookOptions,

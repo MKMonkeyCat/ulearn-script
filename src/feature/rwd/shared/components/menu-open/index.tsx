@@ -1,5 +1,5 @@
 import { MK_HIDDEN_SCROLL_CLASS } from '@/constants';
-import { skipHookFunc } from '@/hook/skip';
+import { skipHookFunc } from '@/hook';
 import { body, doc, mount, win } from '@/utils/dom/element';
 
 import { createRef } from 'preact';
