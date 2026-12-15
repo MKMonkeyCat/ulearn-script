@@ -1,4 +1,3 @@
-import { bound, hookManager, skipHookFunc } from '@/hook';
 import { win } from '@/utils/dom/element';
 
 import type { FeatureRegistry } from './index';
@@ -12,6 +11,8 @@ import type {
   RouteSnapshot,
 } from './types';
 import { createEventBus } from '../event-bus';
+
+import { bound, hookManager, skipHookFunc } from '@tron-unlock/hook';
 
 export interface FeatureChangeEvent {
   id: FeatureId;

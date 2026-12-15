@@ -3,5 +3,6 @@ const globalScope = globalThis as typeof globalThis & {
   window?: typeof globalThis;
 };
 
-export const win = globalScope.unsafeWindow ?? globalScope.window ?? globalScope;
+export const win =
+  globalScope.unsafeWindow ?? globalScope.window ?? globalScope;
 export type WinType = typeof win;

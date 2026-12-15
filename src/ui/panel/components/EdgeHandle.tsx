@@ -1,9 +1,9 @@
-import { skipHookFunc } from '@/hook';
 import { clamp } from '@/utils';
 import { win } from '@/utils/dom/element';
 
 import type { PanelPosition } from '../persistence';
 
+import { skipHookFunc } from '@tron-unlock/hook';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 export const HANDLE_WIDTH = 10;

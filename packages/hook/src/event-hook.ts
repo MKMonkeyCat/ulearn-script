@@ -71,6 +71,30 @@ const getTargetListenerMap = (target: EventTarget) => {
   return perTarget;
 };
 
+/**
+ * Drops a wrapped listener from the bookkeeping maps, cascading up through
+ * the now-possibly-empty parent maps - without this, a target that outlives
+ * its listeners (e.g. `document`/`window`) would hold every wrapped closure
+ * (and whatever it closes over) alive forever, since a `Map`'s keys are
+ * strong references.
+ */
+const forgetWrappedListener = (
+  target: EventTarget,
+  listener: EventListenerOrEventListenerObject,
+  type: string,
+  capture: boolean,
+) => {
+  const perTarget = wrappedListenerMap.get(target);
+  const perListener = perTarget?.get(listener);
+  const perType = perListener?.get(type);
+  if (!perTarget || !perListener || !perType) return;
+
+  perType.delete(capture);
+  if (perType.size === 0) perListener.delete(type);
+  if (perListener.size === 0) perTarget.delete(listener);
+  if (perTarget.size === 0) wrappedListenerMap.delete(target);
+};
+
 const getActiveEventHooks = (type: string): EventHookItem[] =>
   eventHookRegistry.get(type)?.active ?? [];
 
@@ -137,7 +161,17 @@ export const initializeEventHooks = (): boolean => {
         return original.call(target, type, existingWrapped, options);
       }
 
+      // A `once` listener is auto-removed by the browser after it fires,
+      // without ever going through our `removeEventListener` hook below -
+      // clean up our own bookkeeping right after too, or it leaks forever.
+      const once =
+        typeof options === 'object' &&
+        options !== null &&
+        options.once === true;
+
       const wrapped: EventListener = (event) => {
+        if (once) forgetWrappedListener(target, listener, type, capture);
+
         const currentHooks = getActiveEventHooks(type);
         if (currentHooks.length === 0) {
           listenerCallable.call(target, event);
@@ -188,10 +222,13 @@ export const initializeEventHooks = (): boolean => {
       }
 
       const capture = getCaptureFlag(options);
-      const perType = wrappedListenerMap.get(target)?.get(listener)?.get(type);
-      const wrapped = perType?.get(capture);
+      const wrapped = wrappedListenerMap
+        .get(target)
+        ?.get(listener)
+        ?.get(type)
+        ?.get(capture);
 
-      if (wrapped) perType!.delete(capture);
+      if (wrapped) forgetWrappedListener(target, listener, type, capture);
 
       return original.call(target, type, wrapped ?? listener, options);
     },

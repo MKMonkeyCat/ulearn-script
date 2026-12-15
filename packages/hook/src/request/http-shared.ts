@@ -17,18 +17,31 @@ export class HTTPRequestHookManager {
   }
 
   async #shouldTrigger(
-    { test }: HTTPRequestHook,
+    hook: HTTPRequestHook,
     info: HTTPRequestInfo,
   ): Promise<boolean> {
-    if (isFunction(test)) return await test(info);
-    if (typeof test === 'boolean') return test;
+    const { test } = hook;
 
-    const { url } = info;
-    const urlStr = url.origin === win.location.origin ? url.pathname : url.href;
+    try {
+      if (isFunction(test)) return await test(info);
+      if (typeof test === 'boolean') return test;
 
-    if (test instanceof RegExp) return test.test(urlStr);
-    if (typeof test === 'string') return urlStr.includes(test);
-    return false;
+      const { url } = info;
+      const urlStr =
+        url.origin === win.location.origin ? url.pathname : url.href;
+
+      if (test instanceof RegExp) return test.test(urlStr);
+      if (typeof test === 'string') return urlStr.includes(test);
+      return false;
+    } catch (error) {
+      // A throwing/rejecting `test` shouldn't take down every other hook in
+      // the loop - treat it as "doesn't match" and still surface the error.
+      await hook.onError?.(
+        info,
+        error instanceof Error ? error : new Error(String(error)),
+      );
+      return false;
+    }
   }
 
   async handleRequest(info: HTTPRequestInfo, body?: any) {
@@ -73,6 +86,8 @@ export class HTTPRequestHookManager {
     let lastProcessedResponse: Response | null = null;
 
     for (const hook of this.#hooks) {
+      if (!hook.onResponse) continue;
+
       if (await this.#shouldTrigger(hook, info)) {
         if (currentResponse !== lastProcessedResponse) {
           const contentType = currentResponse.headers.get('Content-Type') || '';
@@ -102,7 +117,7 @@ export class HTTPRequestHookManager {
         }
 
         try {
-          const modifiedResponse = await hook.onResponse?.(
+          const modifiedResponse = await hook.onResponse(
             info,
             currentResponse,
             cachedBody,

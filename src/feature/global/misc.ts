@@ -4,10 +4,10 @@ import type {
   FeatureGroupTranslation,
   GroupBuilder,
 } from '@/core';
-import { skipHookFunc } from '@/hook';
 import { doc, injectStyle, win } from '@/utils';
 
 import type { GlobalGroupI18nType } from '.';
+import { skipHookFunc } from '@tron-unlock/hook';
 
 export const createGlobalMiscPlugins = <
   TI18n extends CategoryTranslationRegistry = CategoryTranslationRegistry,

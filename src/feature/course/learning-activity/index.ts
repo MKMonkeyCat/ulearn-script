@@ -3,9 +3,9 @@ import type {
   FeatureGroupTranslation,
   GroupBuilder,
 } from '@/core';
-import { httpRequestHookManager } from '@/hook';
 
 import type { CourseGroupI18nType } from '..';
+import { httpRequestHookManager } from '@tron-unlock/hook';
 
 type AutoVideoMode = 'auto' | 'custom';
 

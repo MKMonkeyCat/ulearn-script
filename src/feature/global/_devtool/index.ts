@@ -193,12 +193,18 @@ export const setupDisableDevToolDetector = (
 
   //#region Function constructor hook to strip injected `debugger` statements
   // from dynamically-constructed functions.
-
-  type ConstructorLike = (this: unknown, ...args: string[]) => Function;
+  //
+  // `Function` has both a call and a construct signature, and - unlike
+  // almost every other native constructor - the two are defined to behave
+  // identically (`Function(code)` and `new Function(code)` both produce the
+  // same kind of function per spec), so a plain `register(win, 'Function',
+  // ...)` already covers `new Function(...)` through the hook manager's
+  // own construct trap - no need to go via `Function.prototype.constructor`
+  // and manually patch `win.Function` to point at it.
 
   const stripDebuggerConstructor = function (
     this: unknown,
-    originalConstructor: ConstructorLike,
+    originalConstructor: typeof Function,
     ...args: string[]
   ): Function {
     const lastArg = args.at(-1);
@@ -217,24 +223,11 @@ export const setupDisableDevToolDetector = (
     return bound.Reflect.apply(originalConstructor, this, args);
   };
 
-  const functionConstructorHookController = hookManager.register(
-    Function.prototype as unknown as { constructor: ConstructorLike },
-    'constructor',
+  const functionConstructorController = hookManager.register(
+    win,
+    'Function',
     stripDebuggerConstructor,
   );
-
-  const originalGlobalFunction = win.Function;
-  win.Function = Function.prototype.constructor as typeof Function;
-
-  const functionConstructorController: HookController = {
-    enable: () => functionConstructorHookController.enable(),
-    disable: () => functionConstructorHookController.disable(),
-    isActive: () => functionConstructorHookController.isActive(),
-    remove: () => {
-      functionConstructorHookController.remove();
-      win.Function = originalGlobalFunction;
-    },
-  };
 
   //#region Timing manipulation hooks
 

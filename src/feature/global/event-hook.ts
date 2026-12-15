@@ -4,19 +4,19 @@ import type {
   FeatureGroupTranslation,
   GroupBuilder,
 } from '@/core';
-import type { HookController, MergedHookController } from '@/hook';
+import { doc, injectStyle, jQuery, win } from '@/utils';
+
+import { setupDisableDevToolDetector } from './_devtool';
+import { createHumanLikePointerBehavior } from './level-detector';
+
+import type { GlobalGroupI18nType } from '.';
+import type { HookController, MergedHookController } from '@tron-unlock/hook';
 import {
   createEventHookGroup,
   createKeyboardShortcutHook,
   mergeHookControllers,
-  setupDisableDevToolDetector,
   skipHookFunc,
-} from '@/hook';
-import { doc, injectStyle, jQuery, win } from '@/utils';
-
-import { createHumanLikePointerBehavior } from './level-detector';
-
-import type { GlobalGroupI18nType } from '.';
+} from '@tron-unlock/hook';
 
 const isInsideMkComponent = (event: Event): boolean =>
   event
